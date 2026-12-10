@@ -1,31 +1,40 @@
----
-layout: null
-permalink: /
----
-
 <!doctype html>
-<html lang="ko">
+<html>
   <head>
     <meta charset="UTF-8" />
-    <!-- 최상위 주소로 접속했을 때 보여줄 기본 타이틀입니다 -->
-    <title>스타블래스트 럼블 타이머 - Starblast Rumble Timer</title>
-    <script>
-      // 사용자의 브라우저 언어 첫 2글자 감지 (ko, en, ja 등)
-      var userLang = (navigator.language || navigator.userLanguage).substring(0, 2);
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-site-verification" content="qjKfj8KfzmDMiJjSBZeYAARm0fei5tzd-aurk-nC0mQ" />
 
-      // 내가 index.md를 만들어 둔 언어 폴더 목록
-      var supportedLangs = ["ko", "en", "de", "es", "fr", "ja", "zh"];
+    <title>{{ page.title }}</title>
+    <meta name="description" content="{{ page.description }}" />
 
-      // 감지된 언어 폴더가 있으면 그곳으로 자동 이동, 없으면 영어(/en/)로 이동
-      if (supportedLangs.indexOf(userLang) > -1) {
-        window.location.href = "./" + userLang + "/";
-      } else {
-        window.location.href = "./en/";
-      }
-    </script>
+    <meta property="og:title" content="{{ page.title }}" />
+    <meta property="og:description" content="{{ page.description }}" />
+    <meta property="og:type" content="website" />
+
+    <link rel="stylesheet" href="css/style.css" />
   </head>
-  <body>
-    <!-- 리다이렉트가 일어나기 전 0.1초 동안 잠깐 보일 수 있는 안내 문구 -->
-    <p>Loading Starblast Rumble Timer...</p>
+
+  <body oncontextmenu="return false;">
+    <!-- ⚡ 카피라이트 텍스트 i18n 추가 -->
+    <div class="copyright">made by {(KR)}</div>
+
+    <canvas id="space"></canvas>
+
+    <!-- ⚡ 타이머 펴기 버튼 i18n 추가 -->
+    <button id="openBtn" class="open-btn" style="font-size: 15px" onclick="toggleContainer()" data-i18n="btn_open_timer">타이머 펴기</button>
+
+    <div class="container" id="mainContainer">
+      <!-- ⚡ 컨테이너 접기 버튼 i18n 추가 -->
+      <button class="close-btn" onclick="toggleContainer()" data-i18n="btn_fold_timer">접기</button>
+      <h1 data-i18n="status_calculating">계산 중...</h1>
+      <div class="info" data-i18n="status_calculating">계산 중...</div>
+      <div id="countdown" class="timer" data-i18n="status_calculating">계산 중...</div>
+    </div>
+
+    <script src="js/lang.js"></script>
+    <script src="js/timer.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/hint.js"></script>
   </body>
 </html>

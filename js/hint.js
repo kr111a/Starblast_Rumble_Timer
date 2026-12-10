@@ -76,13 +76,6 @@ window.addEventListener("load", () => {
     ${positionStyle} 
   `;
 
-      const commentWrapper = document.getElementById("comment-section-wrapper");
-      if (isMobile && commentWrapper) {
-        commentWrapper.parentNode.insertBefore(hint, commentWrapper);
-      } else {
-        document.body.appendChild(hint);
-      }
-
       localStorage.setItem("lastStatus", "success");
 
       setTimeout(() => {

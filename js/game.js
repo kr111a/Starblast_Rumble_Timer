@@ -74,7 +74,7 @@ window.addEventListener("mousemove", (e) => {
 
 // 2. [마우스 연사 및 홀드 시스템 통합 리스너]
 window.addEventListener("mousedown", (e) => {
-  if (e.target.closest(".lang-selector") || e.target.closest(".container *")) return;
+  if (e.target.closest(".container *")) return;
 
   if (e.button === 0) {
     // 🔥 좌클릭을 꾹 누르면 연사 플래그 ON!
@@ -90,14 +90,6 @@ window.addEventListener("mouseup", (e) => {
     // 🔥 좌클릭을 떼면 연사 플래그 OFF!
     isLeftClickPressed = false;
   } else if (e.button === 2) {
-    // 우클릭을 떼면 전진 플래그 OFF!
-    isRightClickPressed = false;
-  }
-});
-
-// 🔥 [신규] 마우스 버튼을 떼는 순간 감지
-window.addEventListener("mouseup", (e) => {
-  if (e.button === 2) {
     // 우클릭을 떼면 전진 플래그 OFF!
     isRightClickPressed = false;
   }
@@ -164,10 +156,10 @@ window.addEventListener("keydown", (e) => {
 
   if (inputBuffer === cheatCode) {
     spaceship = {
-      x: mousePos.x,
-      y: mousePos.y,
-      targetX: mousePos.x,
-      targetY: mousePos.y,
+      x: mousePos.x ?? canvas.width / 2,
+      y: mousePos.y ?? canvas.height / 2,
+      targetX: mousePos.x ?? canvas.width / 2,
+      targetY: mousePos.y ?? canvas.height / 2,
       size: 20,
       color: "#00ffc8",
     };
@@ -244,7 +236,7 @@ function animate() {
     star.y += star.speed;
 
     let exitBufferH = Math.min(star.size * 1.1); // 별 크기에 비례한 출구 버퍼 (크면 더 멀리서 새로 생성)
-    let exitBufferW = Math.min(star.size * 20); // 별 크기에 비례한 출구 버퍼 (크면 더 멀리서 새로 생성)
+    let exitBufferW = Math.min(star.size * 10); // 플레어 크기에 비례한 출구 버퍼 (크면 더 멀리서 새로 생성)
 
     if (star.y > canvas.height + exitBufferH || star.x < -exitBufferW) {
       stars[i] = createStar(true);
@@ -566,7 +558,7 @@ function animate() {
 function drawUI() {
   if (!spaceship) return;
   // 현재 들고 있는 무기 스펙 스캔
-  const wp = WEAPON_DOCK[currentWeapon] || WEAPON_DOCK[0];
+  const wp = WEAPON_DOCK[currentWeapon] || WEAPON_DOCK[1];
 
   ctx.save();
   ctx.font = "bold 32px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
@@ -600,7 +592,7 @@ function playLaserSound() {
     }
 
     // 현재 무기 스펙 스캔
-    const wp = WEAPON_DOCK[currentWeapon] || WEAPON_DOCK[0];
+    const wp = WEAPON_DOCK[currentWeapon] || WEAPON_DOCK[1];
 
     // 💡 도감에 설정이 없으면 기본값 세팅 (볼륨 0.2, 주파수 600, 길이 0.15초)
     const wpVolume = wp.volume !== undefined ? wp.volume : 0.2;
@@ -631,7 +623,7 @@ function playLaserSound() {
 
 // 🛑 기존에 맨 밑에 있던 animate(); 를 지우고, 아래처럼 데이터 로딩 함수를 먼저 실행합니다.
 
-fetch("/Starblast_Rumble_Timer/weapons.json")
+fetch("weapons.json")
   .then((response) => response.json())
   .then((data) => {
     WEAPON_DOCK = data;

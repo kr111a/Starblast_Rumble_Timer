@@ -75,24 +75,6 @@ body {
     font-size: 24px;
 }
 
-/* 댓글 창 열기 버튼 */
-.comment-open-btn {
-    position: absolute;
-    top: 50px;
-    right: 30px;
-    /* 언어 선택기와 겹치지 않게 배치 */
-    background: rgba(30, 30, 45, 0.8);
-    color: #fff;
-    border: 1px solid rgba(0, 255, 200, 0.4);
-    padding: 1px 7px;
-    border-radius: 3px;
-    cursor: pointer;
-    display: none;
-    /* 처음에 창이 떠 있으니 숨김 */
-    z-index: 100;
-    font-size: 24px;
-}
-
 .rainbow {
     background-image: linear-gradient(to right,
             #ff0000,
@@ -219,18 +201,5 @@ h1 {
         color: rgba(0, 255, 200, 1) !important;
         text-shadow: 0 0 10px rgba(0, 255, 200, 0.8) !important;
         transform: translateX(-50%) scale(1.05) !important;
-    }
-
-    #comment-section-wrapper {
-        margin-top: 350px !important;
-        width: 100% !important;
-        /* 💡 화면 가로 꽉 차게 확장 */
-        max-width: 100% !important;
-        padding: 15px !important;
-        box-sizing: border-box !important;
-        /* 💡 패딩 때문에 화면 오른쪽으로 밀려나서 탈출하는 현상 원천 차단 */
-        left: 0 !important;
-        right: 0 !important;
-        transform: none !important;
     }
 }
