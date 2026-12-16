@@ -203,3 +203,378 @@ h1 {
         transform: translateX(-50%) scale(1.05) !important;
     }
 }
+
+/* ==========================================
+   황금 시간대 달력
+   ========================================== */
+
+/* 컨테이너 왼쪽 위 달력 버튼 (close-btn 과 같은 스타일, 반대편) */
+.cal-btn {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    background: transparent;
+    border: 1px solid #ffd700;
+    color: #ffd700;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.cal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(5, 5, 10, 0.8);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+.cal-overlay.open {
+    display: flex;
+}
+
+.cal-panel {
+    background: rgba(30, 30, 45, 0.97);
+    border: 1px solid rgba(0, 255, 200, 0.3);
+    box-shadow: 0 0 30px rgba(0, 255, 200, 0.3);
+    border-radius: 15px;
+    padding: 20px;
+    width: min(760px, 100%);
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    text-align: left;
+    font-family: "Arial", sans-serif;
+    color: #fff;
+}
+
+.cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.cal-panel h2 {
+    color: #00ffc8;
+    margin: 0;
+    font-size: 1.3rem;
+    text-shadow: 0 0 10px rgba(0, 255, 192, 0.5);
+}
+
+.cal-close,
+.cal-navbtn {
+    background: transparent;
+    border: 1px solid #00ffc8;
+    color: #00ffc8;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+    padding: 3px 10px;
+}
+
+.cal-setting {
+    background: rgba(255, 215, 0, 0.07);
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+}
+
+.cal-setting-label {
+    color: #ffd700;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.cal-setting-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cal-time {
+    background: #0d0d18;
+    color: #fff;
+    border: 1px solid rgba(0, 255, 200, 0.4);
+    border-radius: 5px;
+    padding: 4px 6px;
+    font-size: 15px;
+    color-scheme: dark;
+}
+
+.cal-sep {
+    color: #aaa;
+}
+
+.cal-hint {
+    color: #888;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.cal-error {
+    color: #ff5577;
+    font-size: 12px;
+    min-height: 0;
+}
+
+.cal-next {
+    color: #ffe066;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.cal-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.cal-month {
+    flex: 1;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.cal-weekrow {
+    margin-bottom: 4px;
+}
+
+.cal-wd {
+    text-align: center;
+    font-size: 12px;
+    color: #aaa;
+}
+
+.cal-wd.sun {
+    color: #ff7788;
+}
+
+.cal-wd.sat {
+    color: #77aaff;
+}
+
+.cal-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 74px;
+    padding: 4px;
+    box-sizing: border-box;
+    text-align: left;
+    font-family: inherit;
+    color: #ddd;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.cal-cell.out {
+    opacity: 0.4;
+}
+
+.cal-cell.today {
+    border-color: #00ffc8;
+}
+
+.cal-cell.selected {
+    box-shadow: 0 0 0 2px #00ffc8 inset;
+}
+
+.cal-cell.has-gold {
+    background: rgba(255, 215, 0, 0.12);
+    border-color: rgba(255, 215, 0, 0.6);
+}
+
+.cal-date {
+    font-size: 12px;
+    color: #aaa;
+}
+
+.cal-chip {
+    font-size: 11px;
+    line-height: 1.25;
+    padding: 1px 3px;
+    border-radius: 3px;
+    background: rgba(255, 102, 0, 0.25);
+    color: #ffaa00;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cal-chip.gold {
+    background: rgba(255, 215, 0, 0.3);
+    color: #ffe066;
+    font-weight: bold;
+}
+
+.cal-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 6px;
+    font-size: 12px;
+    color: #aaa;
+}
+
+.cal-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.cal-swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    background: rgba(255, 102, 0, 0.5);
+}
+
+.cal-swatch.gold {
+    background: rgba(255, 215, 0, 0.7);
+}
+
+.cal-detail {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 14px;
+}
+
+.cal-detail-head {
+    color: #00ffc8;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.cal-detail-line {
+    color: #ffaa00;
+    margin: 2px 0;
+}
+
+.cal-detail-line.gold {
+    color: #ffe066;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .cal-panel {
+        padding: 12px;
+    }
+
+    .cal-cell {
+        min-height: 58px;
+        padding: 3px;
+    }
+
+    .cal-chip {
+        font-size: 9px;
+        padding: 1px 2px;
+    }
+
+    /* 좁은 화면에서는 시작 시각만 칩에 표시 (전체 시간은 아래 상세 영역에서 확인) */
+    .cal-chip-end {
+        display: none;
+    }
+}
+
+/* 황금 시간대 설정 UI (드롭다운 + 미리보기 + 24시간 막대 + 프리셋) */
+.cal-fieldlabel {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.cal-setting-row {
+    flex-wrap: wrap;
+}
+
+select.cal-time {
+    cursor: pointer;
+}
+
+.cal-preview {
+    margin-top: 10px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.cal-bar {
+    position: relative;
+    height: 12px;
+    margin-top: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.cal-bar-fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: #ffd700;
+}
+
+.cal-bar-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #888;
+    margin-top: 2px;
+}
+
+.cal-preset-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.cal-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.cal-preset {
+    background: transparent;
+    border: 1px solid rgba(255, 215, 0, 0.5);
+    color: #ffd700;
+    border-radius: 12px;
+    padding: 2px 9px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.cal-preset.active {
+    background: rgba(255, 215, 0, 0.25);
+    font-weight: bold;
+}
+
+/* 오류 메시지 자리를 항상 확보해서, 메시지가 뜰 때 높이가 변해 스크롤바가 생기지 않게 함 */
+.cal-error {
+    min-height: 16px;
+    line-height: 16px;
+    margin-top: 4px;
+}

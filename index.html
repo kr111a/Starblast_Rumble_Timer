@@ -27,6 +27,8 @@
     <div class="container" id="mainContainer">
       <!-- ⚡ 컨테이너 접기 버튼 i18n 추가 -->
       <button class="close-btn" onclick="toggleContainer()" data-i18n="btn_fold_timer">접기</button>
+      <!-- 📅 황금 시간대 달력 버튼 (라벨은 calendar.js 가 i18n 에 맞춰 채움) -->
+      <button id="calBtn" class="cal-btn" onclick="openCalendar()">📅 황금 시간대</button>
       <h1 data-i18n="status_calculating">계산 중...</h1>
       <div class="info" data-i18n="status_calculating">계산 중...</div>
       <div id="countdown" class="timer" data-i18n="status_calculating">계산 중...</div>
@@ -34,6 +36,7 @@
 
     <script src="js/lang.js"></script>
     <script src="js/timer.js"></script>
+    <script src="js/calendar.js"></script>
     <script src="js/game.js"></script>
     <script src="js/hint.js"></script>
   </body>
