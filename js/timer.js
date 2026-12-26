@@ -24,7 +24,7 @@ const isDebug = false;
 const debugTimeStr = "2026-05-18T00:00+09:00";
 
 const HOUR_MS = 60 * 60 * 1000;
-const RUMBLE_BASE_START = Date.UTC(2026, 4, 17, 16, 0, 0); // 2026-05-17T16:00:00Z (첫 럼블 시작)
+const RUMBLE_BASE_START = Date.UTC(2026, 11, 27, 8, 0, 0); // 2026-12-27 17:00 KST (업데이트 후 게임에서 확인한 시작)
 const RUMBLE_DURATION = 8 * HOUR_MS; // 럼블 지속 시간
 const RUMBLE_CYCLE = 64 * HOUR_MS; // 시작~시작 주기
 
